@@ -1,0 +1,23 @@
+# Context (keep under 60 lines)
+Product: mobile-first catalogue for Indian gold jewellery sellers who only have Instagram pages.
+Users: buyers on phones (main), sellers uploading stock.
+UI text: Hinglish in Latin script, simple and polite.
+Priority: sharp, true-to-life product photos > speed > animation.
+
+## Stack
+Next.js (App Router), TypeScript, Tailwind, motion, react-zoom-pan-pinch, Supabase.
+
+## Theme: velvet jewellery tray
+maroon #4A0E1F (header, buttons), ivory #FBF7F0 (page), plum #1C0B12 (zoom view),
+text #2A1B1E, antique gold #A8842C (thin accents only).
+Fonts: Rozha One (headings), Mukta (text).
+
+## Rules
+Design for 360px width first, then laptop. Touch targets 44px+.
+Respect prefers-reduced-motion. No filters or tints on product photos.
+Show weight, purity, HUID, availability. Price is "on request".
+
+## Log (newest first, keep 10)
+- Added swipeable photo previews and a plum zoom viewer with on-demand full-size photos. Build, scoped lint, and 360px Chrome checks passed. Full lint still flags existing skill scripts.
+- Scaffolded five blank routes, catalogue types, and eight sample products. Build and scoped lint passed. Full lint flagged existing skill scripts.
+- Project not started.
