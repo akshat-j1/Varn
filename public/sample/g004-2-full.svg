@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200" role="img" aria-label="Mogra Haar - Close-up detail">
+  <defs>
+    <linearGradient id="goldFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E5C875"/>
+      <stop offset="50%" stop-color="#C9A243"/>
+      <stop offset="100%" stop-color="#9A7622"/>
+    </linearGradient>
+    <radialGradient id="trayBg" cx="50%" cy="46%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F2E9DA"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="1200" fill="url(#trayBg)"/>
+  <rect x="44" y="44" width="1112" height="1112" rx="36" fill="none" stroke="#A8842C" stroke-opacity="0.35" stroke-width="3"/>
+  <g transform="translate(600 540) rotate(-6) scale(1.24) translate(-600 -540)">
+    <path d="M320 330 Q600 790 880 330" fill="none" stroke="url(#goldFill)" stroke-width="42" stroke-linecap="round"/>
+              <path d="M365 360 Q600 720 835 360" fill="none" stroke="#7A5B14" stroke-width="5"/>
+              <circle cx="600" cy="595" r="44" fill="url(#goldFill)" stroke="#7A5B14" stroke-width="8"/>
+              <circle cx="510" cy="555" r="22" fill="url(#goldFill)" stroke="#7A5B14" stroke-width="6"/>
+              <circle cx="690" cy="555" r="22" fill="url(#goldFill)" stroke="#7A5B14" stroke-width="6"/>
+  </g>
+  <text x="600" y="925" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#2A1B1E">Mogra Haar</text>
+  <text x="600" y="982" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" fill="#5C474B">G004  •  22K  •  18.20 g</text>
+  <text x="600" y="1032" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" fill="#8A6E24" letter-spacing="2">HD • CLOSE-UP DETAIL</text>
+  <text x="600" y="1095" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#7A6569">Sample placeholder illustration (no real photo yet)</text>
+</svg>

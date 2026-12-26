@@ -6,6 +6,7 @@ import {
   TransformWrapper,
   type ReactZoomPanPinchContentRef,
 } from "react-zoom-pan-pinch";
+import { copy } from "@/lib/copy";
 import type { GalleryPhoto } from "./Gallery";
 
 type ZoomViewerProps = {
@@ -15,24 +16,31 @@ type ZoomViewerProps = {
 };
 
 const buttonClass =
-  "min-h-11 min-w-11 rounded-md border border-white/50 px-2 focus-visible:outline-2 focus-visible:outline-offset-2";
+  "min-h-11 min-w-11 rounded-md border border-ivory/35 bg-plum-soft/80 px-3 text-sm font-medium text-ivory transition-colors hover:bg-maroon/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:opacity-40 disabled:hover:bg-plum-soft/80";
 
 export default function ZoomViewer({ photos, initialIndex, onClose }: ZoomViewerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const transformRef = useRef<ReactZoomPanPinchContentRef>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const touchZoomAt = useRef(-Infinity);
-  const [index, setIndex] = useState(initialIndex);
+  const [index, setIndex] = useState(
+    Math.max(0, Math.min(photos.length - 1, initialIndex)),
+  );
+  const [isZoomed, setIsZoomed] = useState(false);
   const photo = photos[index];
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     const opener = document.activeElement;
-    dialog.showModal();
+    if (!dialog.open) {
+      dialog.showModal();
+    }
 
     return () => {
-      dialog.close();
+      if (dialog.open) {
+        dialog.close();
+      }
       if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
     };
   }, []);
@@ -40,13 +48,17 @@ export default function ZoomViewer({ photos, initialIndex, onClose }: ZoomViewer
   if (!photo) return null;
 
   function movePhoto(direction: -1 | 1) {
-    setIndex((current) => Math.max(0, Math.min(photos.length - 1, current + direction)));
+    setIsZoomed(false);
+    setIndex((current) =>
+      Math.max(0, Math.min(photos.length - 1, current + direction)),
+    );
   }
 
   function startSwipe(event: TouchEvent<HTMLDivElement>) {
     const touch = event.touches[0];
+    const scale = transformRef.current?.state.scale ?? 1;
     swipeStart.current =
-      event.touches.length === 1 && transformRef.current?.state.scale === 1
+      event.touches.length === 1 && scale <= 1.01
         ? { x: touch.clientX, y: touch.clientY }
         : null;
   }
@@ -54,7 +66,8 @@ export default function ZoomViewer({ photos, initialIndex, onClose }: ZoomViewer
   function endSwipe(event: TouchEvent<HTMLDivElement>) {
     const start = swipeStart.current;
     swipeStart.current = null;
-    if (!start || event.touches.length || transformRef.current?.state.scale !== 1) return;
+    const scale = transformRef.current?.state.scale ?? 1;
+    if (!start || event.touches.length || scale > 1.01) return;
 
     const touch = event.changedTouches[0];
     const dx = touch.clientX - start.x;
@@ -67,8 +80,8 @@ export default function ZoomViewer({ photos, initialIndex, onClose }: ZoomViewer
   return (
     <dialog
       ref={dialogRef}
-      aria-label="Photo zoom"
-      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden overscroll-contain bg-[#1C0B12] text-[#FBF7F0]"
+      aria-label={copy.zoom.dialogAria}
+      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden overscroll-contain bg-plum text-ivory backdrop:bg-plum/95"
       onCancel={(event) => {
         event.preventDefault();
         onClose();
@@ -82,14 +95,15 @@ export default function ZoomViewer({ photos, initialIndex, onClose }: ZoomViewer
       }}
     >
       <div className="grid h-full grid-rows-[auto_minmax(0,1fr)_auto]">
-        <header className="flex items-center justify-end gap-2 p-3">
+        <header className="flex items-center justify-between gap-2 border-b border-ivory/15 px-3 py-2.5">
+          <p className="text-xs text-ivory/75">{copy.zoom.hint}</p>
           <button autoFocus type="button" className={buttonClass} onClick={onClose}>
-            Band karein
+            {copy.zoom.close}
           </button>
         </header>
 
         <div
-          className="min-h-0 touch-none overflow-hidden"
+          className="min-h-0 touch-none overflow-hidden bg-plum"
           onTouchStartCapture={startSwipe}
           onTouchEndCapture={endSwipe}
           onTouchCancelCapture={() => {
@@ -113,6 +127,9 @@ export default function ZoomViewer({ photos, initialIndex, onClose }: ZoomViewer
             onZoomStart={(_, event) => {
               if (event.type === "touchstart") touchZoomAt.current = performance.now();
             }}
+            onTransform={(_, state) => {
+              setIsZoomed(state.scale > 1.01);
+            }}
             zoomAnimation={{ disabled: true }}
             autoAlignment={{ disabled: true }}
             velocityAnimation={{ disabled: true }}
@@ -128,29 +145,29 @@ export default function ZoomViewer({ photos, initialIndex, onClose }: ZoomViewer
                 width={photo.width}
                 height={photo.height}
                 draggable={false}
-                className="h-full w-full select-none object-contain"
+                className="jewellery-photo h-full w-full select-none object-contain"
               />
             </TransformComponent>
           </TransformWrapper>
         </div>
 
-        <footer className="flex flex-wrap items-center justify-center gap-2 p-3">
+        <footer className="flex flex-wrap items-center justify-center gap-2 border-t border-ivory/15 px-3 py-2.5">
           <button
             type="button"
-            aria-label="Pichhli photo"
-            className={`${buttonClass} disabled:opacity-50`}
+            aria-label={copy.zoom.prev}
+            className={buttonClass}
             disabled={index === 0}
             onClick={() => movePhoto(-1)}
           >
             ←
           </button>
-          <span role="status" className="px-1 tabular-nums">
-            {index + 1} / {photos.length}
+          <span role="status" className="min-w-12 text-center text-sm tabular-nums">
+            {copy.gallery.angleLabel(index, photos.length)}
           </span>
           <button
             type="button"
-            aria-label="Agli photo"
-            className={`${buttonClass} disabled:opacity-50`}
+            aria-label={copy.zoom.next}
+            className={buttonClass}
             disabled={index === photos.length - 1}
             onClick={() => movePhoto(1)}
           >
@@ -158,7 +175,7 @@ export default function ZoomViewer({ photos, initialIndex, onClose }: ZoomViewer
           </button>
           <button
             type="button"
-            aria-label="Zoom kam karein"
+            aria-label={copy.zoom.zoomOut}
             className={buttonClass}
             onClick={() => transformRef.current?.zoomOut(0.5, 0)}
           >
@@ -166,12 +183,24 @@ export default function ZoomViewer({ photos, initialIndex, onClose }: ZoomViewer
           </button>
           <button
             type="button"
-            aria-label="Zoom badhayein"
+            aria-label={copy.zoom.zoomIn}
             className={buttonClass}
             onClick={() => transformRef.current?.zoomIn(0.5, 0)}
           >
             +
           </button>
+          {isZoomed && (
+            <button
+              type="button"
+              className={buttonClass}
+              onClick={() => {
+                transformRef.current?.resetTransform(0);
+                setIsZoomed(false);
+              }}
+            >
+              {copy.zoom.reset}
+            </button>
+          )}
         </footer>
       </div>
     </dialog>

@@ -18,6 +18,7 @@ Respect prefers-reduced-motion. No filters or tints on product photos.
 Show weight, purity, HUID, availability. Price is "on request".
 
 ## Log (newest first, keep 10)
+- Completed prompts 1–7: design system & /styleguide, Hinglish copy.ts, ProductGrid/Card & detail route with motion transition, Gallery/ZoomViewer polish, WhatsAppButton & product facts, TiltPhotoFrame; fixed ESLint and TypeScript issues; lint and build pass.
 - Added swipeable photo previews and a plum zoom viewer with on-demand full-size photos. Build, scoped lint, and 360px Chrome checks passed. Full lint still flags existing skill scripts.
 - Scaffolded five blank routes, catalogue types, and eight sample products. Build and scoped lint passed. Full lint flagged existing skill scripts.
 - Project not started.
