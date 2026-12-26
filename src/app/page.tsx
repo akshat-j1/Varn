@@ -6,7 +6,7 @@ import { sampleSeller } from "@/data/sample";
 export default function HomePage() {
   return (
     <div className="flex min-h-dvh flex-col bg-ivory">
-      <SiteHeader />
+      <SiteHeader showCatalogueLink />
 
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-4 py-10 sm:py-16">
         <div className="rounded-2xl border border-gold/40 bg-surface p-6 shadow-[var(--shadow-tray)] sm:p-10">
@@ -29,12 +29,6 @@ export default function HomePage() {
               className="inline-flex min-h-12 items-center justify-center rounded-xl bg-maroon px-6 text-base font-semibold text-ivory shadow-[var(--shadow-tray)] transition-colors hover:bg-maroon-soft"
             >
               {copy.home.primaryCta}
-            </Link>
-            <Link
-              href="/styleguide"
-              className="inline-flex min-h-12 items-center justify-center rounded-xl border border-gold/55 bg-ivory px-6 text-base font-semibold text-maroon transition-colors hover:bg-ivory-muted"
-            >
-              {copy.home.secondaryCta}
             </Link>
           </div>
         </div>

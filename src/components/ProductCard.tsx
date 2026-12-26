@@ -20,16 +20,22 @@ export default function ProductCard({
 }: ProductCardProps) {
   const href = `/s/${encodeURIComponent(sellerSlug)}/${encodeURIComponent(product.code)}`;
 
+  function saveScrollPosition() {
+    try {
+      sessionStorage.setItem(
+        `varn:scroll:${sellerSlug}`,
+        String(window.scrollY),
+      );
+    } catch {
+      // Ignore storage errors in restricted browsing modes.
+    }
+  }
+
   return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex flex-col overflow-hidden rounded-xl border border-gold/25 bg-surface shadow-[var(--shadow-tray)] transition-shadow hover:shadow-[var(--shadow-tray-lift)]"
-    >
+    <article className="group flex flex-col overflow-hidden rounded-xl border border-gold/25 bg-surface shadow-[var(--shadow-tray)] transition-shadow hover:shadow-[var(--shadow-tray-lift)]">
       <Link
         href={href}
+        onClick={saveScrollPosition}
         aria-label={copy.grid.viewDesign(product.name)}
         className="flex h-full flex-col focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold"
       >
@@ -81,6 +87,6 @@ export default function ProductCard({
           </p>
         </div>
       </Link>
-    </motion.article>
+    </article>
   );
 }

@@ -18,6 +18,7 @@ Respect prefers-reduced-motion. No filters or tints on product photos.
 Show weight, purity, HUID, availability. Price is "on request".
 
 ## Log (newest first, keep 10)
+- Fixed shared layoutId & TiltPhotoFrame scope (main photo only, swipe-safe tilt), scroll restoration on back, full shop name header without redundant catalogue link, removed styleguide links from buyer pages, and capped ZoomViewer maxScale to natural pixel width. Lint & build pass; awaiting Chrome remote debugging for 360px/1440px screenshots.
 - Completed prompts 1–7: design system & /styleguide, Hinglish copy.ts, ProductGrid/Card & detail route with motion transition, Gallery/ZoomViewer polish, WhatsAppButton & product facts, TiltPhotoFrame; fixed ESLint and TypeScript issues; lint and build pass.
 - Added swipeable photo previews and a plum zoom viewer with on-demand full-size photos. Build, scoped lint, and 360px Chrome checks passed. Full lint still flags existing skill scripts.
 - Scaffolded five blank routes, catalogue types, and eight sample products. Build and scoped lint passed. Full lint flagged existing skill scripts.

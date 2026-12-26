@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { copy } from "@/lib/copy";
 import type { Product } from "@/lib/types";
 import ProductCard from "./ProductCard";
@@ -18,6 +18,23 @@ type ProductGridProps = {
 export default function ProductGrid({ sellerSlug, items }: ProductGridProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const key = `varn:scroll:${sellerSlug}`;
+    try {
+      const saved = sessionStorage.getItem(key);
+      if (!saved) return;
+      const y = Number.parseFloat(saved);
+      if (Number.isFinite(y) && y > 0) {
+        sessionStorage.removeItem(key);
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: y, behavior: "instant" as ScrollBehavior });
+        });
+      }
+    } catch {
+      // Ignore storage errors in restricted browsing modes.
+    }
+  }, [sellerSlug]);
 
   const categories = useMemo(
     () => Array.from(new Set(items.map((entry) => entry.product.category))),

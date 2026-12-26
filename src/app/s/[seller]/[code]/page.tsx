@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Gallery from "@/components/Gallery";
 import SiteHeader from "@/components/SiteHeader";
-import TiltPhotoFrame from "@/components/TiltPhotoFrame";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { copy } from "@/lib/copy";
 import {
@@ -63,10 +62,12 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:py-10">
         <div className="grid gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-start md:gap-10">
-          {/* Prompt 5 + Prompt 7: Gallery inside subtle drag-tilt frame with NO overlay on photos */}
-          <TiltPhotoFrame layoutId={`product-photo-${product.code}`}>
-            <Gallery photos={photos} />
-          </TiltPhotoFrame>
+          {/* Shared layoutId & tilt wrap only the main photo inside Gallery */}
+          <Gallery
+            photos={photos}
+            layoutId={`product-photo-${product.code}`}
+            enableTilt
+          />
 
           <div className="flex flex-col gap-5">
             <div>
@@ -107,10 +108,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
               aria-labelledby="facts-heading"
               className="rounded-xl border border-gold/30 bg-surface p-4 shadow-[var(--shadow-tray)] sm:p-5"
             >
-              <h2
-                id="facts-heading"
-                className="font-display text-xl text-ink"
-              >
+              <h2 id="facts-heading" className="font-display text-xl text-ink">
                 {copy.detail.factsHeading}
               </h2>
               <dl className="mt-3 divide-y divide-border/80">

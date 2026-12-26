@@ -5,17 +5,19 @@ type SiteHeaderProps = {
   title?: string;
   backHref?: string;
   backLabel?: string;
+  showCatalogueLink?: boolean;
 };
 
 export default function SiteHeader({
   title = copy.brand.name,
   backHref,
   backLabel,
+  showCatalogueLink = false,
 }: SiteHeaderProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-gold/60 bg-maroon text-ivory">
       <div className="mx-auto flex min-h-14 w-full max-w-6xl items-center justify-between gap-3 px-4 py-2">
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5">
           {backHref ? (
             <Link
               href={backHref}
@@ -27,26 +29,22 @@ export default function SiteHeader({
           ) : null}
           <Link
             href="/"
-            className="truncate font-display text-2xl tracking-wide text-ivory"
+            className="font-display text-xl leading-tight tracking-wide text-ivory sm:text-2xl"
           >
             {title}
           </Link>
         </div>
 
-        <nav aria-label="Main navigation" className="flex shrink-0 items-center gap-1.5">
-          <Link
-            href="/s/sona-jewellers"
-            className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-ivory/95 transition-colors hover:bg-maroon-soft"
-          >
-            {copy.nav.catalogue}
-          </Link>
-          <Link
-            href="/styleguide"
-            className="hidden min-h-11 items-center rounded-lg px-3 text-sm font-medium text-ivory/85 transition-colors hover:bg-maroon-soft sm:inline-flex"
-          >
-            {copy.nav.styleguide}
-          </Link>
-        </nav>
+        {showCatalogueLink ? (
+          <nav aria-label="Main navigation" className="flex shrink-0 items-center">
+            <Link
+              href="/s/sona-jewellers"
+              className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-ivory/95 transition-colors hover:bg-maroon-soft"
+            >
+              {copy.nav.catalogue}
+            </Link>
+          </nav>
+        ) : null}
       </div>
     </header>
   );

@@ -4,7 +4,7 @@
 
 | Route | Page file | Purpose |
 | --- | --- | --- |
-| `/` | `src/app/page.tsx` | Short Hinglish intro page with CTAs to sample catalogue and styleguide |
+| `/` | `src/app/page.tsx` | Short Hinglish intro page with CTA to sample catalogue |
 | `/styleguide` | `src/app/styleguide/page.tsx` | Velvet jewellery tray design system preview (tokens, fonts, buttons, badges) |
 | `/s/[seller]` | `src/app/s/[seller]/page.tsx` | Seller product grid with category filter and share button |
 | `/s/[seller]/[code]` | `src/app/s/[seller]/[code]/page.tsx` | Product detail with tilt photo frame, swipe gallery, zoom viewer, facts, and WhatsApp button |
